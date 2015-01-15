@@ -1,0 +1,3 @@
+- Setting fields syntax form `obj[name=value]` is parsed as `let (v=value) {obj[name=v, {[] "0": {#value: v, #writable: true}}]}` - this is very strange!
+- Setter functions for `obj[name=value,arg]` only receive name and arg, value is not passed
+- Trying to create a new field on an unextensible object returns `undefined` - it would be more consistent with the rest of semantics to throw some exception
