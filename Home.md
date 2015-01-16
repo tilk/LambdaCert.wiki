@@ -1,1 +1,1 @@
-[[Issues with LambdaS5|lambdas5-issues]]
+[[Issues with LambdaS5]]
