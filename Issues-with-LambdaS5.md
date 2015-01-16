@@ -2,4 +2,5 @@
 - Setter functions for `obj[name=value,arg]` only receive name and arg, value is not passed
 - Trying to create a new field on an unextensible object returns `undefined` - it would be more consistent with the rest of semantics to throw some exception
 - What should be the default value of `obj<#code>` - `null` or `undefined`? Paper suggests `undefined`, code suggests `null`.
+- Should `obj<#code>` be allowed to be anything other than a closure if defined?
 - `obj<#primval>` is "unset" by default in the code (the paper specifies `undefined`), but it seems there is no value in that, this complicates semantics.
