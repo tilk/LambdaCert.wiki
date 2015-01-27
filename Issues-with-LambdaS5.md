@@ -5,3 +5,4 @@
 - Should `obj<#code>` be allowed to be anything other than a closure if defined?
 - `obj<#primval>` is "unset" by default in the code (the paper specifies `undefined`), but it seems there is no value in that, this complicates semantics.
 - 'try e1 finally e2` returns the value of e1 in the semantics, and value of e2 in the interpreter.
+- Interpreter does not check the object's 'extensible' property when shadowing a field -- the check is in the semantics.
