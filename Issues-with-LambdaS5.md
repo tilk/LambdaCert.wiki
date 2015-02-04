@@ -25,4 +25,4 @@
 
 - This program returns 1 in S5, should return undefined:
 
-        var x = 1; function f() { }
+        var x = 1
