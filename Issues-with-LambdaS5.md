@@ -1,3 +1,5 @@
+# Semantics problems
+
 - Setting fields syntax form `obj[name=value]` is parsed as `let (v=value) {obj[name=v, {[] "0": {#value: v, #writable: true}}]}` - this is very strange!
 - Setter functions for `obj[name=value,arg]` only receive name and arg, value is not passed
 - Trying to create a new field on an unextensible object returns `undefined` - it would be more consistent with the rest of semantics to throw some exception
@@ -6,3 +8,13 @@
 - `obj<#primval>` is "unset" by default in the code (the paper specifies `undefined`), but it seems there is no value in that, this complicates semantics.
 - 'try e1 finally e2` returns the value of e1 in the semantics, and value of e2 in the interpreter.
 - Interpreter does not check the object's 'extensible' property when shadowing a field -- the check is in the semantics.
+
+# Desugaring bugs
+
+This program returns 1:
+
+    "use strict"; var x = {get a() { var y = 1; return y; }}; x.a
+
+This program throws an exception:
+
+    "use strict"; if (false) y = 0; var x = {get a() { var y = 1; return y; }}; x.a
