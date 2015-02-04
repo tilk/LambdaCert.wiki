@@ -22,3 +22,7 @@
 - This program returns 1 in S5, should return 5:
 
         a: for (var x = 1; x < 5; x+=1) { continue a }; x
+
+- This program returns 1 in S5, should return undefined:
+
+        var x = 1; function f() { var x; return x }
