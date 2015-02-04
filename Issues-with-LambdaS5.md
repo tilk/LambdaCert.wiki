@@ -15,7 +15,7 @@
 
         "use strict"; var x = {get a() { var y = 1; return y; }}; x.a
 
-    This program throws an exception:
+    This program throws an exception in S5:
 
         "use strict"; if (false) y = 0; var x = {get a() { var y = 1; return y; }}; x.a
 
