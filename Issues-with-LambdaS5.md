@@ -11,10 +11,14 @@
 
 # Desugaring bugs
 
-This program returns 1:
+- This program returns 1:
 
-    "use strict"; var x = {get a() { var y = 1; return y; }}; x.a
+        "use strict"; var x = {get a() { var y = 1; return y; }}; x.a
 
-This program throws an exception:
+    This program throws an exception:
 
-    "use strict"; if (false) y = 0; var x = {get a() { var y = 1; return y; }}; x.a
+        "use strict"; if (false) y = 0; var x = {get a() { var y = 1; return y; }}; x.a
+
+- This program returns 1 in S5, should return 5:
+
+        a: for (var x = 1; x < 5; x+=1) { continue a }; x
