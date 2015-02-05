@@ -26,3 +26,7 @@
 - This program returns 1 in S5, should return undefined:
 
         var x = 1
+
+- This program returns 1 in S5, should return 0:
+
+        function f(x) {x = 0; return arguments[0] }; f(1)
