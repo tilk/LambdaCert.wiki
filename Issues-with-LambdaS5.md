@@ -34,3 +34,7 @@
 - This program returns 1 in S5, should return 2:
 
         var x = 1; try { throw 1 } catch (e) { (function() { e = 2 })(); x = e }; x
+
+- This program returns 120 in S5, should throw an exception:
+
+        var x = function f (a) { var f; if (a == 0) return 1; else return a * f(a-1) }; x(5)
