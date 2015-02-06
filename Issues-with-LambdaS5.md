@@ -30,3 +30,7 @@
 - This program returns 1 in S5, should return 0:
 
         function f(x) {x = 0; return arguments[0] }; f(1)
+
+- This program returns 1 in S5, should return 2:
+
+        var x = 1; try { throw 1 } catch (e) { (function() { e = 2 })(); x = e }; x
