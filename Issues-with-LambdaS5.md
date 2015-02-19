@@ -41,6 +41,12 @@
 
 # Environment bugs
 
-- This programs returns 9 instead of 6:
+- These programs returns 9 instead of 6:
+
+        (new Array(3, 2, 1, 0)).reduceRight(function(a, b) { return a + b; });
 
         (new Array(0, 1, 2, 3)).reduceRight(function(a, b) { return a + b; });
+
+- This program returns 6 instead of 3:
+
+        (new Array(0, 0, 0, 0)).reduceRight(function(a, b, i) { return a + b + i; });
