@@ -1,2 +1,4 @@
 * Object field writing: exceptions thrown on all access errors (instead of returning undefined on some of them).
 * Getters and setters: simplified the syntax (no obj[fld,arg] and obj[fld=val,arg]), moved the handling of argument objects to the desugaring function.
+* Assignment operator: removed, together with the value heap. The only heap is now the object heap.
+* Comparison operators: made closures incomparable.
