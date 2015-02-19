@@ -38,3 +38,9 @@
 - This program returns 120 in S5, should throw an exception:
 
         var x = function f (a) { var f; if (a == 0) return 1; else return a * f(a-1) }; x(5)
+
+# Environment bugs
+
+- This programs returns 9 instead of 6:
+
+        (new Array(0, 1, 2, 3)).reduceRight(function(a, b) { return a + b; });
