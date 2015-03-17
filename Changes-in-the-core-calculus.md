@@ -3,3 +3,4 @@
 * Assignment operator: removed, together with the value heap. The only heap is now the object heap.
 * Comparison operators: made closures incomparable.
 * Added a new "empty" value as a representation of an empty completion value.
+* Added a second semicolon, which models handling of the empty completion value by JS.
