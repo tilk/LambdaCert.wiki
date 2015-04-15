@@ -50,3 +50,5 @@
 - This program returns 6 instead of 3:
 
         (new Array(0, 0, 0, 0)).reduceRight(function(a, b, i) { return a + b + i; });
+
+- Prototypes for native errors did not have the correct class and message fields.
