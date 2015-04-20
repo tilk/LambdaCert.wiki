@@ -39,6 +39,10 @@
 
         var x = function f (a) { var f; if (a == 0) return 1; else return a * f(a-1) }; x(5)
 
+- This program returns "null" instead of "object":
+
+        typeof null
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
