@@ -43,6 +43,11 @@
 
         typeof null
 
+- This program fails in S5 instead of returning true:
+
+        function x() {}
+        x == x
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
