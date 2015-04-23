@@ -5,3 +5,4 @@
 * Added a new "empty" value as a representation of an empty completion value.
 * Added a second semicolon, which models handling of the empty completion value by JS.
 * The set_obj_attr operator now does not allow to unseal an object or change the prototype of a sealed object.
+* Reading attributes of nonexistent fields now hard-fails instead of returning undefined.
