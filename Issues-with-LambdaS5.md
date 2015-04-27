@@ -48,6 +48,14 @@
         function x() {}
         x == x
 
+- This program gives "numbernumber", should give "numberobject":
+
+        "use strict";
+        Number.prototype.f = function () { return typeof this };
+        var x = 1;
+        var y = new Number(2);
+        x.f() + y.f()
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
