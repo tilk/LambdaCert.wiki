@@ -56,6 +56,11 @@
         var y = new Number(2);
         x.f() + y.f()
 
+- The arguments object is often not the real arguments object, as defined by the spec. For example, this program returns undefined instead of 0:
+
+        var obj = {get f() { return arguments.length }};
+        obj.f
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
