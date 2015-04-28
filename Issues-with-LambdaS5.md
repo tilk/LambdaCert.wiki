@@ -61,6 +61,10 @@
         var obj = {get f() { return arguments.length }};
         obj.f
 
+- The new operator does not check if the constructor argument is an object. This program fails instead of throwing TypeError:
+
+        new 1
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
