@@ -75,7 +75,7 @@
 
 - Deleting a nonconfigurable property fails instead of returning false:
 
-        var x = {a:1}; Object.seal(x); throw(delete x.a)
+        var x = {a:1}; Object.seal(x); delete x.a
 
 - Deleting a nonconfigurable property in strict mode fails instead of throwing TypeError:
 
