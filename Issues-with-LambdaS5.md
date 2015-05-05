@@ -69,6 +69,14 @@
 
         var x = 1; delete x.a
 
+- Deleting an nonexistent property returns false instead of true:
+
+        var x = {}; delete x.a
+
+- Deleting a nonconfigurable property fails instead of returning false:
+
+        var x = {a:1}; Object.seal(x); throw(delete x.a)
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
