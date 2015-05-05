@@ -65,6 +65,10 @@
 
         new 1
 
+- The delete operator only works on objects. The following program crashes instead of returning true:
+
+        var x = 1; delete x.a
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
