@@ -77,6 +77,10 @@
 
         var x = {a:1}; Object.seal(x); throw(delete x.a)
 
+- Deleting a nonconfigurable property in strict mode fails instead of throwing TypeError:
+
+        "use strict"; var x = {a:1}; Object.seal(x); delete x.a
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
