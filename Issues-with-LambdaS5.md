@@ -81,6 +81,11 @@
 
         "use strict"; var x = {a:1}; Object.seal(x); delete x.a
 
+- Adding new fields to a binding object in the with statement does not make new variables visible:
+
+        var x = {};
+        with (x) { x.b=1; b }
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
