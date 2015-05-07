@@ -7,3 +7,5 @@
 * The set_obj_attr operator now does not allow to unseal an object or change the prototype of a sealed object.
 * Reading attributes of nonexistent fields now hard-fails instead of returning undefined.
 * Fields created by writing attributes now writable, enumerable and configurable by default.
+* Added an "internal property storage" to objects, for storing arbitrary implementation-defined attributes.
+* Primitive values are no longer object attributes; they are now an (optional) internal property.
