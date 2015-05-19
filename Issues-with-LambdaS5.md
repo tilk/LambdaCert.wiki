@@ -86,6 +86,10 @@
         var x = {};
         with (x) { x.b=1; b }
 
+- Getters and setters created using object literals are unconfigurable in S5, but they should be configurable.
+
+        Example TODO
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
