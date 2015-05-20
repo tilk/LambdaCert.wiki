@@ -90,6 +90,11 @@
 
         Example TODO
 
+- S5 improperly distinguishes calling/constructing. The following program returns a string object instead of a string:
+
+        var obj = {f:String}
+        obj.f(1)
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
