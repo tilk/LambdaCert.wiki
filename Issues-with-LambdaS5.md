@@ -95,6 +95,10 @@
         var obj = {f:String}
         obj.f(1)
 
+- Number.toString does not throw the right exception when called with the wrong radix:
+
+        1..toString(-1)
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
