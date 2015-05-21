@@ -99,6 +99,18 @@
 
         1..toString(-1)
 
+- Object.hasOwnProperty does not call ToString on its argument. Following program fails:
+
+        Object.hasOwnProperty(1)
+
+- Elisions in array literals do not result in the respective indexes being undefined. The following program gives "true,true,true,false" instead of "true,false,true,false":
+
+        var x = [1,,3,]
+        print(x.hasOwnProperty("0"));
+        print(x.hasOwnProperty("1"));
+        print(x.hasOwnProperty("2"));
+        print(x.hasOwnProperty("3"))
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
