@@ -111,6 +111,17 @@
         print(x.hasOwnProperty("2"));
         print(x.hasOwnProperty("3"))
 
+- Recursive function definition does not get an immutable binding. The following program gives 0 instead of a function:
+
+        f = function f() { f = 0; return f };
+        print(f())
+
+- The same problem is also in strict mode, if one uses eval. This program should throw TypeError, but returns 0 in S5:
+
+        "use strict";
+        var f = function f() { eval("f = 0"); return f };
+        print(f())
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
