@@ -9,3 +9,5 @@
 * Fields created by writing attributes now writable, enumerable and configurable by default.
 * Added an "internal property storage" to objects, for storing arbitrary implementation-defined attributes.
 * Primitive values are no longer object attributes; they are now an (optional) internal property.
+* Applying a function object now gives a "self" pointer to the function.
+* The #code object attribute can now either be a function or be undefined.
