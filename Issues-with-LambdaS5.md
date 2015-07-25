@@ -81,6 +81,10 @@
 
         "use strict"; var x = {a:1}; Object.seal(x); delete x.a
 
+- Deleting a non-reference expression does not evaluate it - the following program does not throw:
+
+        delete ((function f() { throw 1 })())
+
 - Adding new fields to a binding object in the with statement does not make new variables visible:
 
         var x = {};
