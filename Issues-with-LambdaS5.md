@@ -11,6 +11,12 @@
 
 # Desugaring bugs
 
+- The following program returns 3 instead of 2 in S5:
+
+        var o = {x: 0};
+        function f() { o.x++; return o };
+        (f()).x += 1
+
 - This program returns 1:
 
         "use strict"; var x = {get a() { var y = 1; return y; }}; x.a
