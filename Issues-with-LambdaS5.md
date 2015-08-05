@@ -132,6 +132,10 @@
         var f = function f() { eval("f = 0"); return f };
         print(f())
 
+- Eval in non-strict mode does not handle the variable environment correctly in S5. The following program should return 2, it throws in S5:
+
+        try { throw 1 } catch (x) { eval("var y = 2") }; y
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
