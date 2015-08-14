@@ -136,6 +136,16 @@
 
         try { throw 1 } catch (x) { eval("var y = 2") }; y
 
+- Function redefinition is handled incorrectly. The following program does not crash, it should throw TypeError:
+
+        Object.defineProperty(this, 'f', {
+          value: 42,
+          writable: true,
+          enumerable: false,
+          configurable: false
+        });
+        eval("function f(){}")
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
