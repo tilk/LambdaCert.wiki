@@ -17,6 +17,10 @@
         function f() { o.x++; return o };
         (f()).x += 1
 
+- The following program prints just A instead of A B:
+
+        switch(1) {default: print("A"); case 2: print("B")}
+
 - This program returns 1:
 
         "use strict"; var x = {get a() { var y = 1; return y; }}; x.a
