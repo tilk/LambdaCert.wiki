@@ -17,6 +17,11 @@
         function f() { o.x++; return o };
         (f()).x += 1
 
+The following program returns 1 instead of 2:
+
+        var x = {set y(v) { return 1 }};
+        x.y = 2
+
 - The following program prints just A instead of A B:
 
         switch(1) {default: print("A"); case 2: print("B")}
