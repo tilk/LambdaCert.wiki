@@ -8,6 +8,14 @@
 - `obj<#primval>` is "unset" by default in the code (the paper specifies `undefined`), but it seems there is no value in that, this complicates semantics.
 - `try e1 finally e2` returns the value of e1 in the semantics, and value of e2 in the interpreter.
 - Interpreter does not check the object's 'extensible' property when shadowing a field -- the check is in the semantics.
+- Undefined getters/setters are not handled - the following program crashes:
+
+        var o = { set x(v) {} }; o.x
+
+- The following program returns 1 instead of 2:
+
+        var x = {set y(v) { return 1 }};
+        x.y = 2
 
 # Desugaring bugs
 
@@ -16,11 +24,6 @@
         var o = {x: 0};
         function f() { o.x++; return o };
         (f()).x += 1
-
-- The following program returns 1 instead of 2:
-
-        var x = {set y(v) { return 1 }};
-        x.y = 2
 
 - The following program prints just A instead of A B:
 
