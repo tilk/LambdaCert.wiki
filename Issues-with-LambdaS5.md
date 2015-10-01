@@ -158,6 +158,19 @@
         });
         eval("function f(){}")
 
+- Array length change works incorrectly when the array has unconfigurable fields. The following program crashes the interpreter (it should give 2):
+
+        x=[1,2,3];
+        Object.defineProperty(x,1,{configurable:false});
+        x.length=0;
+        x.length
+
+- Array length change does not work using defineProperty (this should give undefined, it gives 3):
+
+        x=[1,2,3];
+        Object.defineProperty(x,"length",{value:1});
+        x[2]
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
