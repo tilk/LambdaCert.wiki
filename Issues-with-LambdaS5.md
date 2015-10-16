@@ -184,3 +184,7 @@
         (new Array(0, 0, 0, 0)).reduceRight(function(a, b, i) { return a + b + i; });
 
 - Prototypes for native errors did not have the correct class and message fields.
+
+- Invalid prototypes for error constructors: error prototypes instead of function prototypes were used. The following program should give true, in S5 it gives false.
+
+        TypeError.constructor === Function.constructor
