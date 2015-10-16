@@ -188,3 +188,5 @@
 - Invalid prototypes for error constructors: error prototypes instead of function prototypes were used. The following program should give true, in S5 it gives false.
 
         TypeError.constructor === Function.constructor
+
+- Undefined length property for many built-in function objects.
