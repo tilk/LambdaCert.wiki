@@ -171,6 +171,13 @@
         Object.defineProperty(x,"length",{value:1});
         x[2]
 
+- The bind objects do not realize isinstanceof properly. The following program throws instead of returning true:
+
+        function f(){};
+        var o = new f();
+        var fb = f.bind();
+        o instanceof fb
+
 # Environment bugs
 
 - These programs returns 9 instead of 6:
