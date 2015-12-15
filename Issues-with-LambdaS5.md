@@ -12,10 +12,14 @@
 
         var o = { set x(v) {} }; o.x
 
+ES5: 8.12.3 1, 8.12.4 2.a.i 7.a; ES6: 9.1.8 7, 9.1.9 8
+
 - The following program returns 1 instead of 2:
 
         var x = {set y(v) { return 1 }};
         x.y = 2
+
+ES5: 11.13.1 6, ES6: 12.14.4 11
 
 # Desugaring bugs
 
@@ -24,6 +28,8 @@
         var o = {x: 0};
         function f() { o.x++; return o };
         (f()).x += 1
+
+ES5: 11.13.2 2, ES6: 12.14.4 2
 
 - The following program prints just A instead of A B:
 
