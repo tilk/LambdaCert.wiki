@@ -144,20 +144,27 @@
 
 - Getters and setters created using object literals are unconfigurable in S5, but they should be configurable.
 
-        Example TODO
+        var x = {get f(){}};
+        Object.getOwnPropertyDescriptor(x,"f").configurable
+
+    ES5 11.1.5, ES6 14.3.9
 
 - S5 improperly distinguishes calling/constructing. The following program returns a string object instead of a string:
 
         var obj = {f:String}
         obj.f(1)
 
-- Number.toString does not throw the right exception when called with the wrong radix:
+- Number.toString does not throw the right exception when called with a wrong radix:
 
         1..toString(-1)
+
+    ES5 15.7.4.2, ES6 20.1.3.6 7
 
 - Object.hasOwnProperty does not call ToString on its argument. Following program fails:
 
         Object.hasOwnProperty(1)
+
+    ES5 15.2.4.5 1, ES6 19.1.3.2 1
 
 - Elisions in array literals do not result in the respective indexes being undefined. The following program gives "true,true,true,false" instead of "true,false,true,false":
 
