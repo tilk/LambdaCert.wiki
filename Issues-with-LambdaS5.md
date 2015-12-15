@@ -63,6 +63,8 @@
 
         function f(x) {x = 0; return arguments[0] }; f(1)
 
+    This is fine for strict mode, but wrong for sloppy mode.
+
 - This program returns 1 in S5, should return 2:
 
         var x = 1; try { throw 1 } catch (e) { (function() { e = 2 })(); x = e }; x
@@ -71,14 +73,20 @@
 
         var x = function f (a) { var f; if (a == 0) return 1; else return a * f(a-1) }; x(5)
 
+    ES5 10.4.3 5, 10.5
+
 - This program returns "null" instead of "object":
 
         typeof null
+
+    ES5 11.4.3, ES6 12.5.6
 
 - This program fails in S5 instead of returning true:
 
         function x() {}
         x == x
+
+    ES5 11.9.3 1.f, ES6 7.2.12 3.a
 
 - This program gives "numbernumber", should give "numberobject":
 
