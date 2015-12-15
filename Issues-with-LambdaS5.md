@@ -12,14 +12,14 @@
 
         var o = { set x(v) {} }; o.x
 
-ES5: 8.12.3 1, 8.12.4 2.a.i 7.a; ES6: 9.1.8 7, 9.1.9 8
+    ES5: 8.12.3 1, 8.12.4 2.a.i 7.a; ES6: 9.1.8 7, 9.1.9 8
 
 - The following program returns 1 instead of 2:
 
         var x = {set y(v) { return 1 }};
         x.y = 2
 
-ES5: 11.13.1 6, ES6: 12.14.4 11
+    ES5: 11.13.1 6, ES6: 12.14.4 11
 
 # Desugaring bugs
 
@@ -29,11 +29,13 @@ ES5: 11.13.1 6, ES6: 12.14.4 11
         function f() { o.x++; return o };
         (f()).x += 1
 
-ES5: 11.13.2 2, ES6: 12.14.4 2
+    ES5: 11.13.2 2, ES6: 12.14.4 2
 
 - The following program prints just A instead of A B:
 
         switch(1) {default: print("A"); case 2: print("B")}
+
+    ES5: ???, ES6: 13.12.9 12
 
 - This program returns 1:
 
@@ -43,13 +45,19 @@ ES5: 11.13.2 2, ES6: 12.14.4 2
 
         "use strict"; if (false) y = 0; var x = {get a() { var y = 1; return y; }}; x.a
 
+    Implementation-related bug.
+
 - This program returns 1 in S5, should return 5:
 
         a: for (var x = 1; x < 5; x+=1) { continue a }; x
 
+    Labeled continue was not implemented; it worked like break.
+
 - This program returns 1 in S5, should return undefined:
 
         var x = 1
+
+    ES5: 12.2, ES6: 13.3.2.4
 
 - This program returns 1 in S5, should return 0:
 
