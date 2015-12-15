@@ -105,25 +105,37 @@
 
         new 1
 
+    ES5 11.2.2 3, ES6 7.2.4 & 12.3.3.1.1 8
+
 - The delete operator only works on objects. The following program crashes instead of returning true:
 
         var x = 1; delete x.a
+
+    ES5 11.4.1 4.a, ES6 12.5.4.2 5.b
 
 - Deleting an nonexistent property returns false instead of true:
 
         var x = {}; delete x.a
 
+    ES5 8.12.7 2, ES6 9.1.10 4
+
 - Deleting a nonconfigurable property fails instead of returning false:
 
         var x = {a:1}; Object.seal(x); delete x.a
+
+    ES5 8.12.7 5, ES6 9.1.10 6
 
 - Deleting a nonconfigurable property in strict mode fails instead of throwing TypeError:
 
         "use strict"; var x = {a:1}; Object.seal(x); delete x.a
 
+    ES5 8.12.7 4, ES6 12.5.4.2 5.e
+
 - Deleting a non-reference expression does not evaluate it - the following program does not throw:
 
         delete ((function f() { throw 1 })())
+
+    ES5 11.4.1 1, ES6 12.5.4.2 1
 
 - Adding new fields to a binding object in the with statement does not make new variables visible:
 
