@@ -119,17 +119,23 @@
 
     ES5 8.12.7 2, ES6 9.1.10 4
 
+    Tested by: S8.12.7_A2_T1, S8.12.7_A2_T2
+
 - Deleting a nonconfigurable property fails instead of returning false:
 
         var x = {a:1}; Object.seal(x); delete x.a
 
     ES5 8.12.7 5, ES6 9.1.10 6
 
+    Tested by: 11.4.1-4.a-3
+
 - Deleting a nonconfigurable property in strict mode fails instead of throwing TypeError:
 
         "use strict"; var x = {a:1}; Object.seal(x); delete x.a
 
     ES5 8.12.7 4, ES6 12.5.4.2 5.e
+
+    Tested by: 11.4.1-4.a-3-s
 
 - Deleting a non-reference expression does not evaluate it - the following program does not throw:
 
