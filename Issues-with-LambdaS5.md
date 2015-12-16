@@ -14,6 +14,8 @@
 
     ES5: 8.12.3 1, 8.12.4 2.a.i 7.a; ES6: 9.1.8 7, 9.1.9 8
 
+    New test created: [get-getter-undefined.js](https://github.com/tilk/test262/blob/master/test/language/expressions/property-accessors/get-getter-undefined.js)
+
 - The following program returns 1 instead of 2:
 
         var x = {set y(v) { return 1 }};
