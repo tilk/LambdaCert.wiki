@@ -59,6 +59,8 @@
 
     ES5: 12.2, ES6: 13.3.2.4
 
+    New test created: [var-empty-completion.js](https://github.com/tilk/test262/blob/master/test/language/statements/variable/var-empty-completion.js)
+
 - This program returns 1 in S5, should return 0:
 
         function f(x) {x = 0; return arguments[0] }; f(1)
