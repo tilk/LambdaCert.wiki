@@ -83,6 +83,8 @@
 
     ES5 11.4.3, ES6 12.5.6
 
+    Tested by: 11.4.3_A3.2 (null.js)
+
 - This program fails in S5 instead of returning true:
 
         function x() {}
@@ -108,6 +110,8 @@
         new 1
 
     ES5 11.2.2 3, ES6 7.2.4 & 12.3.3.1.1 8
+
+    Tested by: S11.2.2_A3_T1
 
 - The delete operator only works on objects. The following program crashes instead of returning true:
 
