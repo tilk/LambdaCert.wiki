@@ -113,6 +113,8 @@
 
     ES5 11.4.1 4.a, ES6 12.5.4.2 5.b
 
+    New test created: [delete-primitive-field.js](https://github.com/tilk/test262/blob/master/test/language/expressions/delete/delete-primitive-field.js)
+
 - Deleting an nonexistent property returns false instead of true:
 
         var x = {}; delete x.a
@@ -142,6 +144,8 @@
         delete ((function f() { throw 1 })())
 
     ES5 11.4.1 1, ES6 12.5.4.2 1
+
+    New test created: [delete-expr-evaluated.js](https://github.com/tilk/test262/blob/master/test/language/expressions/delete/delete-expr-evaluated.js)
 
 - Adding new fields to a binding object in the with statement does not make new variables visible:
 
